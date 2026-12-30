@@ -62,7 +62,7 @@ Append to the app's library URL (or to the ElNino page URL when testing in a bro
 | Parameter | Default | Effect |
 | :-------- | :-----: | :----- |
 | `?noautoload=1` or `?nopld=1` | off | Stop after the jailbreak, stay on the result page |
-| `?autoloaddelay=<ms>` or `?plddelay=<ms>` | `500` | Wait before handing off to elfldr (0-60000) |
+| `?autoloaddelay=<ms>` or `?plddelay=<ms>` | `15000` | Wait before handing off to elfldr (0-60000) |
 | `?readypoll=1` | off | Opt-in diagnostic: poll `127.0.0.1:9021` before the handoff instead of the fixed delay |
 | `?probe9021=1` | off | Diagnostic: probe elfldr after the chain and log the result |
 | `?autoload=<url>` | `file:/data/elnino_autoloader/autoload.elf` | Override the autoloader payload ELF URL |

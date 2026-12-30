@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-prerelease02] - 2026-12-30
+
+### Changed
+* Increased the default Payload Manager handoff delay from 500 ms to **15000 ms (15 s)** so the successful jailbreak log stays on screen long enough for testers to photograph it. `?plddelay=<ms>` / `?autoloaddelay=<ms>` still override the delay and `?readypoll=1` still polls elfldr.
+* Bumped WKAL_VERSION from 1.0.8-prerelease01 to 1.0.8-prerelease02.
+* Restored the original GitHub Actions workflow triggers/runner after the local-build investigation.
+
 ## [v1.0.8-prerelease01] - 2026-12-30
 
 ### Changed
