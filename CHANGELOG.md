@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-prerelease03] - 2026-12-30
+
+### Changed
+* Synced `boot.fast.js` from the elnino `test2` branch (commits `03debc8`, `5cfa2a3`, `ebc84ce`):
+  - added in-run fd-table reclaim retry on `P12FD_ENTRY_MISS` (upstream `0219c32`): grow to 8192 then 16384 entries and rescan 256 pages before failing
+  - added a second 2 MB donor pool (128 + 128 = 256 pages), `p12fdPageVa(i)` mapping, 256-page initial/retry scans and dual-pool forge/restore/write/active-page handling
+  - switched the page scanner to 32-bit half-word reads and compacted the ENTRY_MISS summary (`none|pages=256|firstAll=...`)
+  - bounded retry waits: one 50 ms settle after each grow, normal 2 ms wait for retry page scans, one 100 ms settle after a successful retry before F_GETFL/forge
+* Kept autoloader-specific behavior: readable `boot.fast.js`, 15 s Payload Manager handoff, offline AppCache `index.html` and `file:/data/elnino_autoloader/autoload.elf` handoff.
+* Bumped WKAL_VERSION from 1.0.8-prerelease02 to 1.0.8-prerelease03.
+
 ## [v1.0.8-prerelease02] - 2026-12-30
 
 ### Changed
