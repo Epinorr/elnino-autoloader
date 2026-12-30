@@ -107,14 +107,14 @@ async function main() {
 
   // Fetch the independent chain scripts in parallel; script.async=false keeps
   // execution in insertion order so dependencies (offsets -> calibration ->
-  // impl -> arw/boot -> fontranges-entry) stay identical. The minified fast
-  // boot bundle is the default on the offline page as well.
+  // impl -> arw/boot -> fontranges-entry) stay identical. The readable fast
+  // boot source is the default (and embedded) boot on the offline page.
   const chainScripts = [
     `src/firmware/offsets/${FW_VERSION}.js`,
     `src/firmware/calibration/${FW_VERSION}.js`,
     'src/firmware/impl.js',
     'src/webkit/arw.js',
-    'src/native/boot.fast.min.js',
+    'src/native/boot.fast.js',
     'src/webkit/fontranges-entry.js',
   ];
   await Promise.all(

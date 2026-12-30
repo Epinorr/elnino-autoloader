@@ -12,7 +12,8 @@ All notable changes to this project will be documented in this file.
   - fixed `gpuwait` timespec (now real milliseconds; default 20 ms)
   - wait=2 ms, copywait=2 ms, spin=3 ms, FontRanges yield/stage 15/15 ms defaults
   - detailed per-stage `[time]` instrumentation and wait/work counters
-* Kept autoloader-specific `index.html` (offline AppCache-safe script load), `main.js` handoff to `file:/data/elnino_autoloader/autoload.elf`, and staged `boot.fast.min.js` (regenerated from the updated source).
+* Kept autoloader-specific `index.html` (offline AppCache-safe script load) and `main.js` handoff to `file:/data/elnino_autoloader/autoload.elf`.
+* Switched the autoloader page to stage and load the readable `boot.fast.js` directly; removed the regenerated `boot.fast.min.js` from the staged page (and from the repository), matching the test branch's default.
 * Bumped WKAL_VERSION from 1.0.7 to 1.0.8-beta16.
 
 ## [Unreleased]
