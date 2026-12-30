@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [v1.0.8-beta16] - 2026-12-30
+## [v1.0.8-prerelease01] - 2026-12-30
 
 ### Changed
 * Synced the embedded ElNino frontend from the stable local-server test branch:
@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
   - detailed per-stage `[time]` instrumentation and wait/work counters
 * Kept autoloader-specific `index.html` (offline AppCache-safe script load) and `main.js` handoff to `file:/data/elnino_autoloader/autoload.elf`.
 * Switched the autoloader page to stage and load the readable `boot.fast.js` directly; removed the regenerated `boot.fast.min.js` from the staged page (and from the repository), matching the test branch's default.
-* Bumped WKAL_VERSION from 1.0.7 to 1.0.8-beta16.
+* Bumped WKAL_VERSION from 1.0.7 to 1.0.8-prerelease01.
 
 ## [Unreleased]
 
