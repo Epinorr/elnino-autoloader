@@ -2,7 +2,7 @@ name: Build ElNino Autoloader
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, test/1.0.8 ]
   pull_request:
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository (with submodules)
         uses: actions/checkout@v4
