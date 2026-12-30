@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-beta16] - 2026-12-30
+
+### Changed
+* Synced the embedded ElNino frontend from the stable local-server test branch:
+  - donor pool enlarged from 48 to 128 pages (2 MB)
+  - atomic single-chain `close(tgtFd)` + `pipe2(pipeFds, 0)` with `p12fd-pipe2 trace`
+  - high-fd candidate preference (`fd > 32`) to avoid low-fd pipe slot races
+  - fixed `gpuwait` timespec (now real milliseconds; default 20 ms)
+  - wait=2 ms, copywait=2 ms, spin=3 ms, FontRanges yield/stage 15/15 ms defaults
+  - detailed per-stage `[time]` instrumentation and wait/work counters
+* Kept autoloader-specific `index.html` (offline AppCache-safe script load), `main.js` handoff to `file:/data/elnino_autoloader/autoload.elf`, and staged `boot.fast.min.js` (regenerated from the updated source).
+* Bumped WKAL_VERSION from 1.0.7 to 1.0.8-beta16.
+
 ## [Unreleased]
 
 ### Added
