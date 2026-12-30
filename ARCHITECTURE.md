@@ -93,9 +93,8 @@ never installs a shortcut. `SIMULATE=1|2` builds and
    top-level navigation to
    `http://127.0.0.1:9021/?uri=file:/data/elnino_autoloader/autoload.elf`
    (`?autoload=<url>` overrides the payload URL; `?noautoload=1`/`?nopld=1` skips
-   the handoff). The offline AppCache page keeps a fixed 15 s delay by default
-   (so the successful-run log can be photographed); `?readypoll=1` opts into
-   `127.0.0.1:9021` fetch polling.
+   the handoff). The offline AppCache page keeps the proven fixed 500 ms delay
+   by default; `?readypoll=1` opts into `127.0.0.1:9021` fetch polling.
    elfldr loads and spawns that local ELF; no network is required.
 6. The unified autoloader looks for `ps5_autoloader/autoload.txt` on
    `/mnt/usb0`-`/mnt/usb7` or `/data`: if found it loads the listed payloads
