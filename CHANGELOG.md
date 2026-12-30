@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-prerelease04] - 2026-12-31
+
+### Changed
+* Restored the default Payload Manager handoff delay from 15000 ms back to **500 ms** after the v1.0.8-prerelease03 test cycle (the 15 s delay was only for photographing the success log). `?plddelay=<ms>` / `?autoloaddelay=<ms>` and `?readypoll=1` still work.
+* Bumped WKAL_VERSION from 1.0.8-prerelease03 to 1.0.8-prerelease04.
+
 ## [v1.0.8-prerelease03] - 2026-12-30
 
 ### Changed
