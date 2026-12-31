@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8] - 2026-12-31
+
+### Added
+* Third-party notice and credit for **Galberik** by **Andrew-dll** (MIT License) covering the bundled ElNino `userland.js` and `arena.js` native helper files, which entered through the upstream BreadJS/elnino repository. See `THIRD_PARTY_NOTICES.md`.
+
+### Changed
+* Synced the embedded ElNino frontend with the `test2` branch final state (`54a525b`):
+  - Enlarged the donor pool from 48 to 128 pages (2 MB), then to two 2 MB donor pools (128 + 128 = 256 pages) with `p12fdPageVa(i)` mapping and 256-page initial/retry scans (`03debc8`, `5cfa2a3`, `ebc84ce`).
+  - Added in-run fd-table reclaim retry on `P12FD_ENTRY_MISS`: grow to 8192 then 16384 entries and rescan before failing; candidate generation widens (`maxK` 6/12/24, `maxFd` 0x83c/0x1000/0x2000); the page scanner uses 32-bit half-word reads and the compact `ENTRY_MISS` summary (`none|pages=256|firstAll=...`).
+  - Bounded retry waits: one 50 ms settle after each grow, 2 ms for retry page scans, and one 100 ms settle after a successful retry before F_GETFL/forge.
+  - Switched fd reclaim to atomic single-chain `close(tgtFd)` + `pipe2(pipeFds, 0)` with `p12fd-pipe2 trace`, and added high-fd candidate preference (`fd > 32`, fallback to all candidates).
+  - Fixed the `gpuwait` timespec conversion (real milliseconds; default 20 ms); wait defaults are `wait=2 ms`, `copywait=2 ms`, `spin=3 ms`.
+  - Pinned the WebContent thread to CPU 9 before fd-table reclaim via `cpuset_setaffinity` syscall 488 (16-byte mask) and added the `p12fd-cpupin` screen step (`7dc89c2`).
+  - Freed both 2 MB donor pools and added a 10 ms settle before the reclaim dup; kept `p12v2_fd` open for `pipe2`; logged `ftB2` (`ea212d0`).
+  - Filled every page of both 2 MB donor shm files with PAT using one 128-entry `writev` before mmap/COW/free (replacing the four-page `pwrite` fills) and verified the full `0x200000` byte write for both donors (`ac8061c`).
+  - Bounded FontRanges forge sprays to the last 8 cycles (`FR_SPRAY_KEEP`) and released `fr_spray`/`fr_keep` after `SETJMP_CAPTURE` (`FR-RELEASE`) (`775fcf8`).
+  - Added detailed per-probe/redirect timing marks, per-wait requested/actual counters and wait/work breakdown in `core.js`/`fontranges-entry.js`; FontRanges yield/stage defaults are 15/15 ms.
+  - Added direct logger markers for `P12FD_CPUPIN`, `P12FD_FREE_RECLAIM` (`ftB`/`ftB2`), `P12FD_RETRY1/2_GROW`, `P12FD_RETRY1/2_SCAN`, `FR-RELEASE`, `P12FD_DONOR_FILL|donor=1|2` and `P12FD_SCAN0|payPages=...` (`514249d`, `1469c8a`).
+* Switched the autoloader page to stage and load the readable `boot.fast.js` directly; removed `boot.fast.min.js` from the repository and staged page; updated build/test docs accordingly.
+* Removed hardcoded Payload Manager v0.6.6 wording from the frontend handoff comment and docs; the autoloader now describes the bundled Payload Manager payload generically.
+* Bumped WKAL_VERSION from 1.0.7 to 1.0.8.
+
 ## [v1.0.8-prerelease06] - 2026-12-31
 
 ### Changed
@@ -61,14 +83,6 @@ All notable changes to this project will be documented in this file.
 * Kept autoloader-specific `index.html` (offline AppCache-safe script load) and `main.js` handoff to `file:/data/elnino_autoloader/autoload.elf`.
 * Switched the autoloader page to stage and load the readable `boot.fast.js` directly; removed the regenerated `boot.fast.min.js` from the staged page (and from the repository), matching the test branch's default.
 * Bumped WKAL_VERSION from 1.0.7 to 1.0.8-prerelease01.
-
-## [Unreleased]
-
-### Added
-* Third-party notice and credit for **Galberik** by **Andrew-dll** (MIT
-  License) covering the bundled ElNino `userland.js` and `arena.js` native
-  helper files, which entered through the upstream BreadJS/elnino repository.
-  See `THIRD_PARTY_NOTICES.md`.
 
 ## [v1.0.7] - 2026-12-27
 
