@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-prerelease06] - 2026-12-31
+
+### Changed
+* Ported `ac8061c` from the elnino `test2` branch: fill every page of both 2 MB donor shm files with PAT using one 128-entry `writev` before mmap/COW/free (upstream stability parity; replaces the old four-page `pwrite` fills).
+* Ported `1469c8a` from the elnino `test2` branch: direct log markers `P12FD_DONOR_FILL|donor=1|2` and `P12FD_SCAN0|payPages=...` so the full-donor fill and initial scan state are visible in captured page logs.
+* Removed hardcoded Payload Manager v0.6.6 wording from handoff comments/docs; the autoloader may launch a different or self-updated Payload Manager build. The elnino test2 handoff log line was likewise made version-agnostic.
+* Not included (reverted in test2): fine-scan sub-page attempts, the `?p12fdsimmiss=1` simulation hook, default-on `livedetail`, and the `?p12fdretry=1` force-retry hook.
+* Kept autoloader-specific behavior: readable `boot.fast.js`, 500 ms Payload Manager handoff delay, offline AppCache `index.html`, and `file:/data/elnino_autoloader/autoload.elf` handoff.
+* Bumped WKAL_VERSION from 1.0.8-prerelease05 to 1.0.8-prerelease06.
+
 ## [v1.0.8-prerelease05] - 2026-12-31
 
 ### Changed
