@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.8-prerelease05] - 2026-12-31
+
+### Changed
+* Synced `frontend/elnino/src` from the elnino `test2` branch final state (`54a525b`):
+  - `7dc89c2`: pin the WebContent thread to CPU 9 before fd-table reclaim (`cpuset_setaffinity` syscall 488, 16-byte mask) and show the `p12fd-cpupin` screen step
+  - `ea212d0`: free both 2 MB donor pools and settle 10 ms before the reclaim dup; keep `p12v2_fd` open for `pipe2`; log `ftB2`
+  - `775fcf8`: bound FontRanges forge sprays to the last 8 cycles and release `fr_spray`/`fr_keep` after `SETJMP_CAPTURE` (`FR-RELEASE`)
+  - `514249d`: direct `logger.info` markers for `P12FD_CPUPIN`, `P12FD_FREE_RECLAIM` (ftB/ftB2), `P12FD_RETRY1/2_GROW`, `P12FD_RETRY1/2_SCAN` and `FR-RELEASE`
+* Not included (reverted in test2): default-on `livedetail` changes and the `?p12fdretry=1` force-retry hook.
+* Kept autoloader-specific behavior: readable `boot.fast.js`, 500 ms Payload Manager handoff delay, offline AppCache `index.html`, and `file:/data/elnino_autoloader/autoload.elf` handoff.
+* Bumped WKAL_VERSION from 1.0.8-prerelease04 to 1.0.8-prerelease05.
+
 ## [v1.0.8-prerelease04] - 2026-12-31
 
 ### Changed
